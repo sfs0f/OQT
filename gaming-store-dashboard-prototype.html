@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gaming Store Dashboard Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #d2d2d0;
+      --panel: #eeeeec;
+      --card: #fbfbfa;
+      --ink: #121212;
+      --muted: #747474;
+      --line: rgba(18, 18, 18, .08);
+      --accent: #eb4425;
+      --accent-soft: rgba(235, 68, 37, .24);
+      --shadow: 0 24px 70px rgba(30, 30, 30, .09);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #a6a6a4;
+      color: var(--ink);
+      font-family: "Cairo", "Urbanist", system-ui, sans-serif;
+    }
+
+    .stage {
+      width: min(1180px, calc(100vw - 36px));
+      height: min(800px, calc(100vh - 36px));
+      min-height: 720px;
+      overflow: hidden;
+      position: relative;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 46% 22%, rgba(255,255,255,.36), transparent 28%),
+        linear-gradient(180deg, #d7d7d5 0%, var(--bg) 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      height: 88px;
+      display: grid;
+      grid-template-columns: 170px 1fr 170px;
+      align-items: center;
+      padding: 0 42px;
+      direction: ltr;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--accent);
+      font: 700 17px "Urbanist";
+      box-shadow: inset 0 -6px 14px rgba(0,0,0,.12);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #262626, #767676);
+      border: 3px solid rgba(255,255,255,.58);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font: 600 13px "Urbanist", "Cairo", sans-serif;
+    }
+
+    .nav span,
+    .actions span {
+      padding: 13px 22px;
+      border-radius: 999px;
+    }
+
+    .nav .active,
+    .actions .primary {
+      background: rgba(255,255,255,.32);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.26);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font: 600 12px "Urbanist", "Cairo", sans-serif;
+    }
+
+    .actions .primary {
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(0,0,0,.09);
+    }
+
+    .rail {
+      position: absolute;
+      top: 140px;
+      left: 48px;
+      display: grid;
+      gap: 22px;
+      direction: ltr;
+      z-index: 5;
+    }
+
+    .rail button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: #0f0f0f;
+      cursor: default;
+      position: relative;
+    }
+
+    .rail button.active {
+      background: rgba(255,255,255,.24);
+    }
+
+    .rail button.has-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      top: 8px;
+      right: 7px;
+    }
+
+    .content {
+      height: calc(100% - 88px);
+      padding: 26px 42px 32px 108px;
+      position: relative;
+      direction: ltr;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 420px 1fr 230px;
+      align-items: start;
+      gap: 28px;
+      min-height: 308px;
+    }
+
+    .headline {
+      padding: 32px 0 0 10px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      border: 1px solid rgba(18,18,18,.16);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,.12);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 360px;
+      margin-left: auto;
+      font-family: "Urbanist", "Cairo", sans-serif;
+      font-weight: 500;
+      font-size: 56px;
+      line-height: .94;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      width: 340px;
+      margin: 24px 0 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .quick-icons {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+      direction: ltr;
+    }
+
+    .quick-icons span {
+      width: 40px;
+      height: 40px;
+      margin-left: -4px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.74);
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(0,0,0,.04);
+    }
+
+    .quick-icons .more {
+      width: 52px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.22);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 306px;
+      margin-top: 12px;
+      overflow: visible;
+    }
+
+    .arc {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 23px;
+      margin: auto;
+      width: 486px;
+      height: 244px;
+      border-radius: 486px 486px 0 0;
+      background:
+        radial-gradient(circle at 50% 100%, var(--bg) 0 44%, transparent 45%),
+        linear-gradient(78deg, rgba(235,68,37,.12) 0%, rgba(235,68,37,.22) 46%, rgba(235,68,37,.55) 100%);
+      opacity: .88;
+    }
+
+    .arc-small {
+      position: absolute;
+      left: 32px;
+      bottom: 24px;
+      width: 178px;
+      height: 90px;
+      border-radius: 178px 178px 0 0;
+      background:
+        repeating-linear-gradient(135deg, rgba(18,18,18,.055) 0 4px, transparent 4px 9px),
+        #dcdcd9;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .axis {
+      position: absolute;
+      left: 28px;
+      right: 20px;
+      bottom: 22px;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, rgba(18,18,18,.14) 0 5px, transparent 5px 29px);
+    }
+
+    .axis::before,
+    .axis::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: absolute;
+      top: -4px;
+      background: #dcdcd9;
+    }
+    .axis::before { left: 0; }
+    .axis::after { right: 0; }
+
+    .chart-label {
+      position: absolute;
+      font: 700 20px "Urbanist", "Cairo", sans-serif;
+    }
+
+    .chart-label::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-50%);
+    }
+
+    .l1 { left: 112px; bottom: 118px; }
+    .l2 { left: 240px; bottom: 196px; }
+    .l3 { right: 78px; top: 22px; }
+
+    .year {
+      position: absolute;
+      bottom: 0;
+      color: #6f6f6c;
+      font-size: 13px;
+    }
+
+    .year.start { left: 20px; }
+    .year.end { right: 8px; }
+    .chart-title {
+      position: absolute;
+      bottom: -10px;
+      left: 178px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .side-panels {
+      margin-top: 38px;
+      direction: rtl;
+    }
+
+    .accordion {
+      width: 210px;
+      min-height: 72px;
+      margin-bottom: 10px;
+      padding: 17px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+      backdrop-filter: blur(14px);
+    }
+
+    .accordion strong {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .accordion p {
+      margin: 7px 0;
+      color: #656565;
+      font-size: 11px;
+    }
+
+    .filters {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      margin-top: 8px;
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      direction: rtl;
+    }
+
+    .filter-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #0d0d0d;
+    }
+
+    .chip {
+      position: relative;
+      color: #202020;
+    }
+
+    .chip::after {
+      content: "×";
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.34);
+      color: #fff;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: "Urbanist", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .pager small {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: .86;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      direction: rtl;
+    }
+
+    .card {
+      min-height: 196px;
+      padding: 23px 23px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.62);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.36);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "↗";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-family: "Urbanist", sans-serif;
+      font-size: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    .meta {
+      margin: 0;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .card-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+      direction: ltr;
+    }
+
+    .ring {
+      --value: 82deg;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, var(--card) 0 55%, transparent 56%),
+        conic-gradient(var(--accent) 0 var(--value), rgba(255,255,255,.92) var(--value) 360deg);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .ring.muted {
+      background:
+        radial-gradient(circle, var(--card) 0 55%, transparent 56%),
+        conic-gradient(#ffffff 0 var(--value), rgba(18,18,18,.13) var(--value) 360deg);
+    }
+
+    .ring span {
+      font: 500 27px "Urbanist", sans-serif;
+      text-align: center;
+    }
+
+    .ring small {
+      display: block;
+      color: #777;
+      font-size: 9px;
+      margin-top: 1px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      direction: rtl;
+      text-align: right;
+      font-size: 12px;
+      line-height: 2.08;
+    }
+
+    li::before {
+      content: "✓";
+      margin-left: 6px;
+      font-family: Arial, sans-serif;
+    }
+
+    @media (max-width: 980px) {
+      body { place-items: start center; padding: 18px 0; }
+      .stage { height: auto; min-height: 0; overflow: visible; }
+      .topbar { grid-template-columns: 1fr; height: auto; gap: 16px; padding: 24px; }
+      .brand, .actions { justify-content: center; }
+      .nav { flex-wrap: wrap; }
+      .rail { display: none; }
+      .content { padding: 10px 24px 24px; }
+      .hero { grid-template-columns: 1fr; }
+      .headline { padding-top: 8px; }
+      h1 { font-size: 44px; }
+      .chart-wrap { transform: scale(.86); transform-origin: left center; }
+      .side-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 0; }
+      .accordion { width: auto; margin: 0; }
+      .filters { height: auto; gap: 16px; align-items: flex-start; }
+      .chips { flex-wrap: wrap; gap: 18px; }
+      .cards { grid-template-columns: 1fr; margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Gaming store operations dashboard prototype">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div class="avatar" aria-hidden="true"></div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <span class="active">Overview</span>
+        <span>Orders</span>
+        <span>Inventory</span>
+        <span>Team</span>
+      </nav>
+
+      <div class="actions">
+        <span>Admin</span>
+        <span class="primary">New order</span>
+      </div>
+    </header>
+
+    <aside class="rail" aria-label="Quick actions">
+      <button class="active" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" fill="currentColor"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="has-dot" aria-label="Orders">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="6" width="14" height="12" rx="3" fill="currentColor"/><path d="M8 6a4 4 0 0 1 8 0" stroke="var(--bg)" stroke-width="2"/></svg>
+      </button>
+      <button aria-label="Inventory">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4-8 4-8-4Z" fill="currentColor"/><path d="M5 10v7l7 4 7-4v-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="has-dot" aria-label="Shipping alerts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="12" height="8" rx="2" fill="currentColor"/><path d="M15 11h3l3 3v2h-6v-5Z" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>
+      </button>
+      <button aria-label="Reports">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" fill="currentColor"/><path d="M8 15v-4M12 15V9M16 15v-2" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </aside>
+
+    <section class="content">
+      <div class="hero">
+        <section class="headline">
+          <div class="eyebrow-row">
+            <span class="pill">Live Ops</span>
+          </div>
+          <h1>STORE CONTROL</h1>
+          <p class="subtitle">نظرة واحدة على أوردرات اليوم، التحصيل، المنتجات القريبة من النفاد، وأداء كل مسؤول في الفريق.</p>
+          <div class="quick-icons" aria-label="Quick integrations">
+            <span>⚡</span>
+            <span>₪</span>
+            <span>↯</span>
+            <span class="more">⋮</span>
+          </div>
+        </section>
+
+        <section class="chart-wrap" aria-label="Orders and revenue chart">
+          <div class="arc"></div>
+          <div class="arc-small"></div>
+          <div class="axis"></div>
+          <div class="chart-label l1">18</div>
+          <div class="chart-label l2">42</div>
+          <div class="chart-label l3">76</div>
+          <div class="year start">10 AM</div>
+          <div class="year end">Now</div>
+          <div class="chart-title">Today's order momentum</div>
+        </section>
+
+        <aside class="side-panels">
+          <div class="accordion">
+            <strong>ملخص اليوم <span>⌃</span></strong>
+            <p>الأوردرات: 76</p>
+            <p>المبيعات: 48,250 EGP</p>
+            <p>المحصل: 31,700 EGP</p>
+          </div>
+          <div class="accordion"><strong>تنبيهات المخزون <span>⌄</span></strong></div>
+          <div class="accordion"><strong>توريد الفريق <span>⌄</span></strong></div>
+        </aside>
+      </div>
+
+      <section class="filters" aria-label="Dashboard filters">
+        <div class="chips">
+          <span class="filter-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16l-6 7v5l-4 2v-7L4 6Z" fill="currentColor"/></svg>
+          </span>
+          <span class="chip">قيد التأكيد</span>
+          <span class="chip">بوسطة</span>
+          <span class="chip">القاهرة والجيزة</span>
+          <span class="chip">مخزون حرج</span>
+        </div>
+        <div class="pager">
+          <span>←</span>
+          <span>02<small>/04</small></span>
+          <span>→</span>
+        </div>
+      </section>
+
+      <section class="cards" aria-label="Key dashboard cards">
+        <article class="card">
+          <h3>الأوردرات</h3>
+          <p class="meta">اليوم · آخر تحديث منذ 9 دقائق</p>
+          <div class="card-body">
+            <div class="ring" style="--value: 274deg"><span>76<small>Order</small></span></div>
+            <ul>
+              <li>42 مؤكد</li>
+              <li>21 قيد المتابعة</li>
+              <li>13 تم الشحن</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>التحصيل</h3>
+          <p class="meta">مدفوعات ومسؤوليات الفريق</p>
+          <div class="card-body">
+            <div class="ring muted" style="--value: 236deg"><span>66%<small>Collected</small></span></div>
+            <ul>
+              <li>31,700 محصل</li>
+              <li>16,550 متبقي</li>
+              <li>4,300 لازم يتورد</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>المخزون</h3>
+          <p class="meta">مبردات، سماعات، شواحن، كابلات</p>
+          <div class="card-body">
+            <div class="ring" style="--value: 72deg"><span>8<small>Alerts</small></span></div>
+            <ul>
+              <li>3 نفد</li>
+              <li>5 قارب على الانتهاء</li>
+              <li>17 منتج نشط</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>الفريق</h3>
+          <p class="meta">أداء مسؤولي الأوردرات اليوم</p>
+          <div class="card-body">
+            <div class="ring muted" style="--value: 306deg"><span>85%<small>Target</small></span></div>
+            <ul>
+              <li>أحمد: 29 أوردر</li>
+              <li>منى: 24 أوردر</li>
+              <li>كريم: 23 أوردر</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
